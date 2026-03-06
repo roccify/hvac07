@@ -1,0 +1,41 @@
+---
+import content from '../data/content.json';
+import Icon from './Icon.astro';
+const items = content.socialProof;
+---
+
+<div class="overflow-hidden border-b border-gray-100 bg-white">
+  <div class="flex items-stretch">
+
+    <div class="flex-shrink-0 flex items-center px-6 py-4 border-r border-gray-200 bg-brand-900">
+      <span class="text-xs font-bold uppercase tracking-widest whitespace-nowrap text-brand-400">
+        Trusted Since {content.foundedYear}
+      </span>
+    </div>
+
+    <div class="overflow-hidden flex-1">
+      <div class="ticker-track flex items-center">
+        {[...Array(2)].map(() => (
+          <div class="ticker-set flex items-center flex-shrink-0">
+            {items.map((item) => (
+              <div class="flex items-center px-8 py-4 border-r border-gray-100 gap-3 flex-shrink-0">
+                <Icon name={item.icon} class="w-4 h-4 flex-shrink-0 text-brand-500" />
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap">{item.text}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-track { animation: ticker 30s linear infinite; width: max-content; }
+  .ticker-track:hover { animation-play-state: paused; }
+</style>

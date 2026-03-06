@@ -1,0 +1,24 @@
+---
+import content from '../data/content.json';
+const team = content.about.team;
+---
+
+<section class="py-16 md:py-24 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="text-center mb-10 reveal">
+      <div class="section-label text-gray-400 mb-4 justify-center before:bg-brand-500">The People</div>
+      <h2 class="font-display leading-none" style="font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em;">Our Team</h2>
+    </div>
+    <div class="max-w-4xl mx-auto reveal reveal-delay-1">
+      <div class="overflow-hidden mb-8 border-l-4 border-brand-500">
+        <img
+          src={team.image.url}
+          alt={team.image.alt}
+          class="w-full h-auto object-cover aspect-video"
+          onerror={`this.style.display='none';this.parentElement.style.background='${team.image.fallback}'`}
+        />
+      </div>
+      <p class="text-gray-600 leading-relaxed text-center text-lg max-w-3xl mx-auto">{team.description}</p>
+    </div>
+  </div>
+</section>
